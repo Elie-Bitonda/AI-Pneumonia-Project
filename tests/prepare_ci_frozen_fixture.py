@@ -3,10 +3,10 @@
 The original experiments/configs/staged_protocol.json has not been published.
 This ephemeral file is NOT a reconstruction or replacement of the historical
 protocol. It exists only on GitHub Actions runners to exercise SavedRoles
-against independently pinned, already-published Phase 2 evidence. No training
+against independently pinned Git blob IDs of published Phase 2 evidence.\nThe original Windows export SHA-256 hashes may differ from checked-out bytes\nbecause Git normalizes line endings; exact Git objects are the CI authority. No training
 or raw-image access occurs, and the generated file is never committed.
 """
-import hashlib
+import subprocess
 import json
 import os
 from pathlib import Path
@@ -14,13 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     "data/processed/canonical_image_manifest.csv":
-        "d23f6446949866a314efcc85809750bf9ddfe8d8f8108c75159795a05d0b6bd3",
+        "9d26d2e6b6451e8d6dd85aa19766bc2d93127f40",
     "data/processed/phase2_grouping_manifest.csv":
-        "138cfce814d96a54e2a7e9faad785da5d8af7127e9a7902312162cdc406dd272",
+        "9f441d1c34a67025cfb11edfb00426a180b39ba3",
     "data/processed/phase2_phash_constraints.csv":
-        "10346a19b60ccf1c90292d8ab635bfaf7a7778c6695ba0a3c490c416517f76c7",
+        "cd89c78b704c75184addad86f16572f7f63ce884",
     "data/processed/phase2_fold_assignments.csv":
-        "1a1ca251512097a41383db6ea4e6fdfa391f057debb476c9f567aa3b1be39448",
+        "9cb14f19e45ed28c5113cc4564156720284dd1df",
 }
 OUTPUT = ROOT / "experiments/configs/staged_protocol.json"
 
@@ -33,14 +33,14 @@ def main():
         path = ROOT / name
         if not path.is_file():
             raise RuntimeError(f"Required frozen evidence missing: {name}")
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        actual = subprocess.check_output(\n            ["git", "hash-object", "--", name], cwd=ROOT, text=True\n        ).strip()
         if actual != expected:
             raise RuntimeError(f"Frozen evidence hash mismatch: {name}")
-        print(f"PINNED EVIDENCE PASS: {name}")
+        print(f"PINNED GIT BLOB PASS: {name}")
     fixture = {
         "_ci_compatibility_fixture_not_historical_protocol": True,
         "_scope": "source-only automated role-integrity tests; not experiment execution",
-        "baseline_sha256": EXPECTED,
+        "baseline_sha256": {\n            name: __import__("hashlib").sha256((ROOT / name).read_bytes()).hexdigest()\n            for name in EXPECTED\n        },
         "ties": {
             "architecture": ["DenseNet-121", "EfficientNet-B0", "ConvNeXt-Tiny"],
             "geometry": ["G1", "G2", "G3"],
