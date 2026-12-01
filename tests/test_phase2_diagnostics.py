@@ -114,6 +114,10 @@ class DiagnosticsTests(unittest.TestCase):
             self.assertEqual(len(list(Path(folder).glob("*.png"))),8)
             for p in paths: self.assertGreater(Path(p).stat().st_size,1000)
 
+    @unittest.skipUnless(
+        (PROJECT / "chest_xray").is_dir(),
+        "Original raw chest X-rays are not distributed with the public source checkout",
+    )
     def test_full_raw_inventory_and_on_demand_read_preserve_every_file(self):
         root=PROJECT/"chest_xray"
         before=raw_snapshot(root)
