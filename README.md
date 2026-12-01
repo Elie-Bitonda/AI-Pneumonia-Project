@@ -401,11 +401,11 @@ The following preserves earlier project documentation for traceability. Where hi
 
 This project prepares a reliable pediatric chest X-ray pipeline for three research labels:
 
-- **Normal** â€” no pneumonia label in the dataset.
-- **Bacterial Pneumonia** â€” pneumonia cases labeled as bacterial.
-- **Viral Pneumonia** â€” pneumonia cases labeled as viral.
+- **Normal** — no pneumonia label in the dataset.
+- **Bacterial Pneumonia** — pneumonia cases labeled as bacterial.
+- **Viral Pneumonia** — pneumonia cases labeled as viral.
 
-These three labels are kept because the dataset already separates pneumonia into two subtypes. This gives a more useful research problem than only asking â€œpneumonia or not,â€ but it also makes the task harder because bacterial and viral cases can look similar on X-rays.
+These three labels are kept because the dataset already separates pneumonia into two subtypes. This gives a more useful research problem than only asking “pneumonia or not,” but it also makes the task harder because bacterial and viral cases can look similar on X-rays.
 
 > **Research use only.** These are dataset labels and should not be treated as a clinical diagnosis.
 
@@ -549,12 +549,12 @@ The goal is therefore not to find one impressive number, but to understand **wha
 
 A good result should also consider:
 
-- **class imbalance** â€” bacterial cases are more common;
-- **data leakage** â€” related images must not cross train/evaluation roles;
-- **shortcut learning** â€” the model should not rely mainly on borders, padding, image size, or storage artifacts;
-- **uncertainty** â€” close predictions should be treated differently from very confident ones;
-- **external validation** â€” good performance on this dataset does not prove performance in another hospital;
-- **explainability** â€” model attention should be checked, but heatmaps are not clinical proof of disease location.
+- **class imbalance** — bacterial cases are more common;
+- **data leakage** — related images must not cross train/evaluation roles;
+- **shortcut learning** — the model should not rely mainly on borders, padding, image size, or storage artifacts;
+- **uncertainty** — close predictions should be treated differently from very confident ones;
+- **external validation** — good performance on this dataset does not prove performance in another hospital;
+- **explainability** — model attention should be checked, but heatmaps are not clinical proof of disease location.
 
 ## Phase 2 visual summary
 
@@ -580,16 +580,16 @@ This gives a stable starting point for model development because the data prepar
 
 ```text
 AI-Pneumonia-Project/
-â”œâ”€â”€ data/processed/          # fold, grouping and diagnostic evidence
-â”œâ”€â”€ figures/                 # Phase 2 figures
-â”œâ”€â”€ phase1_strategy/         # original research strategy
-â”œâ”€â”€ phase2_implementation/
-â”‚   â”œâ”€â”€ notebooks/           # executed pipeline notebook
-â”‚   â”œâ”€â”€ execute_notebook.py
-â”‚   â””â”€â”€ phase2_decision_log.md
-â”œâ”€â”€ src/                     # Phase 2 implementation
-â”œâ”€â”€ tests/                   # Phase 2 tests
-â””â”€â”€ requirements.txt
+├── data/processed/          # fold, grouping and diagnostic evidence
+├── figures/                 # Phase 2 figures
+├── phase1_strategy/         # original research strategy
+├── phase2_implementation/
+│   ├── notebooks/           # executed pipeline notebook
+│   ├── execute_notebook.py
+│   └── phase2_decision_log.md
+├── src/                     # Phase 2 implementation
+├── tests/                   # Phase 2 tests
+└── requirements.txt
 ```
 
 Executed notebook: [`phase2_implementation/notebooks/pipeline_execution.ipynb`](phase2_implementation/notebooks/pipeline_execution.ipynb)
@@ -608,10 +608,10 @@ Executed notebook: [`phase2_implementation/notebooks/pipeline_execution.ipynb`](
 
 ## Reference
 
-D. S. Kermany *et al.*, â€œIdentifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning,â€ *Cell*, vol. 172, no. 5, pp. 1122â€“1131.e9, 2018. https://doi.org/10.1016/j.cell.2018.02.010
+D. S. Kermany *et al.*, “Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning,” *Cell*, vol. 172, no. 5, pp. 1122–1131.e9, 2018. https://doi.org/10.1016/j.cell.2018.02.010
 
 
-## Deployment phase â€” November 17, 2026
+## Deployment phase — November 17, 2026
 
 The project has now moved from model evaluation into deployment preparation.
 
@@ -639,9 +639,9 @@ A Dockerized FastAPI starter is now available in:
 
 Current routes:
 
-- `GET /` â€” project status
-- `GET /health` â€” service/model readiness
-- `POST /predict` â€” reserved for the frozen DenseNet-121 inference adapter
+- `GET /` — project status
+- `GET /health` — service/model readiness
+- `POST /predict` — reserved for the frozen DenseNet-121 inference adapter
 
 The API deliberately does **not** return mock medical predictions. Real inference will be connected after the exact deployment checkpoint and preprocessing contract are frozen.
 
@@ -649,15 +649,15 @@ Planned deployment path:
 
 ```text
 Chest X-ray
-    â†“
+    ↓
 FastAPI /predict
-    â†“
+    ↓
 Preprocessing
-    â†“
+    ↓
 Frozen DenseNet-121
-    â†“
+    ↓
 Class probabilities
-    â†“
+    ↓
 Azure Container Apps HTTPS endpoint
 ```
 
