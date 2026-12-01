@@ -3,7 +3,9 @@
 The original experiments/configs/staged_protocol.json has not been published.
 This ephemeral file is NOT a reconstruction or replacement of the historical
 protocol. It exists only on GitHub Actions runners to exercise SavedRoles
-against independently pinned Git blob IDs of published Phase 2 evidence.\nThe original Windows export SHA-256 hashes may differ from checked-out bytes\nbecause Git normalizes line endings; exact Git objects are the CI authority. No training
+against independently pinned Git blob IDs of published Phase 2 evidence.
+The original Windows export SHA-256 hashes may differ from checked-out bytes
+because Git normalizes line endings; exact Git objects are the CI authority. No training
 or raw-image access occurs, and the generated file is never committed.
 """
 import subprocess
@@ -33,14 +35,19 @@ def main():
         path = ROOT / name
         if not path.is_file():
             raise RuntimeError(f"Required frozen evidence missing: {name}")
-        actual = subprocess.check_output(\n            ["git", "hash-object", "--", name], cwd=ROOT, text=True\n        ).strip()
+        actual = subprocess.check_output(
+            ["git", "hash-object", "--", name], cwd=ROOT, text=True
+        ).strip()
         if actual != expected:
             raise RuntimeError(f"Frozen evidence hash mismatch: {name}")
         print(f"PINNED GIT BLOB PASS: {name}")
     fixture = {
         "_ci_compatibility_fixture_not_historical_protocol": True,
         "_scope": "source-only automated role-integrity tests; not experiment execution",
-        "baseline_sha256": {\n            name: __import__("hashlib").sha256((ROOT / name).read_bytes()).hexdigest()\n            for name in EXPECTED\n        },
+        "baseline_sha256": {
+            name: __import__("hashlib").sha256((ROOT / name).read_bytes()).hexdigest()
+            for name in EXPECTED
+        },
         "ties": {
             "architecture": ["DenseNet-121", "EfficientNet-B0", "ConvNeXt-Tiny"],
             "geometry": ["G1", "G2", "G3"],
