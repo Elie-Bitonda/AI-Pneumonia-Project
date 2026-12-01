@@ -1,0 +1,16 @@
+{
+  "endpoint": "https://pneumonia-api-v2.greenisland-cf439c8a.centralindia.azurecontainerapps.io",
+  "timestamp_utc": "2026-12-01T03:26:16.310705+00:00",
+  "warmup_per_case": 2,
+  "measured_requests_per_case": 20,
+  "total_measured_requests": 80,
+  "execution": "Sequential round-robin",
+  "timing": "curl end-to-end HTTP time_total",
+  "warmup_excluded": true,
+  "successful_requests_only_for_latency": true,
+  "failed_requests_retained": true,
+  "cold_start_benchmark": false,
+  "concurrent_load_benchmark": false,
+  "classification_accuracy_benchmark": false,
+  "limitation": "Includes network, TLS, upload, server processing and response transfer. Uses repeated fixed research test images."
+}

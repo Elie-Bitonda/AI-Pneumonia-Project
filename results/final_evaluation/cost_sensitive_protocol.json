@@ -1,0 +1,67 @@
+{
+  "class_order": [
+    "NORMAL",
+    "BACTERIAL_PNEUMONIA",
+    "VIRAL_PNEUMONIA"
+  ],
+  "matrix_orientation": "Rows actual, columns predicted",
+  "cost_matrices": {
+    "equal_cost": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ]
+    ],
+    "moderate_penalty": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        5,
+        0,
+        3
+      ],
+      [
+        3,
+        1,
+        0
+      ]
+    ],
+    "high_penalty": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        10,
+        0,
+        5
+      ],
+      [
+        5,
+        1,
+        0
+      ]
+    ]
+  },
+  "cost_type": "Illustrative dimensionless research weights",
+  "clinically_validated": false,
+  "threshold_optimization": false,
+  "predictions_modified": false,
+  "binary_evaluation": "Collapsed multiclass argmax decisions, not a separate binary probability threshold.",
+  "limitation": "Retrospective sensitivity analysis only. Costs were not elicited from clinicians. Results must not guide treatment decisions."
+}

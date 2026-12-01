@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "unique_predictions": 5824,
+  "evaluation_groups": 2926,
+  "phash_constraints_checked_per_fold": 223,
+  "fold_assignments_match": true,
+  "ground_truth_labels_match": true,
+  "group_role_isolation": true,
+  "phash_edge_isolation": true,
+  "evaluation_coverage_exactly_once": true,
+  "valid_probabilities": true,
+  "probability_normalization_applied": true,
+  "max_original_probability_sum_error": 1.4156466932035983e-07,
+  "predictions_changed_after_normalization": 0,
+  "prediction_argmax_matches": true,
+  "prediction_sha256": "868e61c9a6b37b4359093e15859df3cb31d7c815db6f9372eafc6c676d42f2a9",
+  "fold_assignments_sha256": "1a1ca251512097a41383db6ea4e6fdfa391f057debb476c9f567aa3b1be39448",
+  "phash_constraints_sha256": "10346a19b60ccf1c90292d8ab635bfaf7a7778c6695ba0a3c490c416517f76c7",
+  "limitation": "Saved split integrity verified. This does not independently prove actual training execution or patient independence."
+}

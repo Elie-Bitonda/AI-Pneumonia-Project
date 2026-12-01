@@ -1,0 +1,13 @@
+model,scenario,total_cost_units,mean_cost_per_image,cost_per_100_images
+majority_class,equal_cost,3064,0.5260989010989011,52.60989010989011
+majority_class,moderate_penalty,3064,0.5260989010989011,52.60989010989011
+majority_class,high_penalty,3064,0.5260989010989011,52.60989010989011
+metadata_logistic_regression,equal_cost,1523,0.2615041208791209,26.150412087912088
+metadata_logistic_regression,moderate_penalty,2317,0.39783653846153844,39.78365384615385
+metadata_logistic_regression,high_penalty,3149,0.5406936813186813,54.06936813186813
+metadata_random_forest,equal_cost,1429,0.24536401098901098,24.5364010989011
+metadata_random_forest,moderate_penalty,2483,0.4263392857142857,42.63392857142857
+metadata_random_forest,high_penalty,3574,0.6136675824175825,61.36675824175824
+Locked fold-specific CNN pipeline,equal_cost,1055,0.18114697802197802,18.114697802197803
+Locked fold-specific CNN pipeline,moderate_penalty,2123,0.3645260989010989,36.45260989010989
+Locked fold-specific CNN pipeline,high_penalty,3210,0.5511675824175825,55.11675824175824

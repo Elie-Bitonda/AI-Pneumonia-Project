@@ -1,0 +1,6 @@
+fold,G1_macro_f1,G2_macro_f1,G3_macro_f1,selected_geometry,selection_reason
+1,0.8029536303671142,0.8015073341625955,0.8095027515723271,G3,"highest fold-local BEST validation macro-F1; exact ties G1,G2,G3"
+2,0.8427836976140792,0.8445738116193621,0.8432245382918029,G2,"highest fold-local BEST validation macro-F1; exact ties G1,G2,G3"
+3,0.8402643105452973,0.8595079997470436,0.8222798813847562,G2,"highest fold-local BEST validation macro-F1; exact ties G1,G2,G3"
+4,0.8691899982877866,0.8531528943646283,0.836821718950208,G1,"highest fold-local BEST validation macro-F1; exact ties G1,G2,G3"
+5,0.8728205128205128,0.8592503987240829,0.8564203622256138,G1,"highest fold-local BEST validation macro-F1; exact ties G1,G2,G3"

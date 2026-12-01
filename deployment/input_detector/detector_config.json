@@ -1,0 +1,42 @@
+{
+    "feature_extractor": "mobilenet_v3_small",
+    "pretrained_weights": "IMAGENET1K_V1",
+    "feature_dimension": 576,
+    "image_size": 224,
+    "image_mode": "grayscale_to_rgb",
+    "resize_method": "bilinear",
+    "resize_geometry": "aspect_ratio_black_padding",
+    "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+    ],
+    "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+    ],
+    "detector": "OneClassSVM",
+    "kernel": "rbf",
+    "gamma": "scale",
+    "nu": 0.01,
+    "acceptance_threshold": -0.4903177755050039,
+    "acceptance_rule": "score >= threshold",
+    "target_validation_acceptance": 0.99,
+    "training_images": 4192,
+    "validation_images": 466,
+    "threshold_status": "preliminary_validation",
+    "research_use_only": true,
+    "feature_extractor_file": "mobilenetv3_small_features.pt",
+    "feature_extractor_sha256": "ef0146a6fb4466d1d8774030db2090d7e550e3b1da8f867438b0ee265d14939d",
+    "svm_file": "one_class_svm.joblib",
+    "svm_sha256": "758981a86e9440dfdd93ea5483ee980047198623c977fa48ba136683fdbc3a1d",
+    "feature_extractor_classifier": "Identity",
+    "torch_version": "2.11.0+cu130",
+    "torchvision_version": "0.26.0+cu130",
+    "sklearn_version": "1.6.1",
+    "numpy_version": "2.1.3",
+    "joblib_version": "1.6.0",
+    "python_version": "3.13.16",
+    "deployment_approved": false
+}

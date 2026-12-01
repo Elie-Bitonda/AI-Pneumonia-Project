@@ -1,0 +1,11 @@
+# PROPOSAL ONLY: no packages installed or runtime compatibility claimed.
+# Keep the existing requirements.txt unchanged. Review the GPU wheel index first.
+torch==2.9.1
+torchvision==0.24.1
+# grad-cam requires this normal OpenCV variant. Do not ALSO install headless.
+opencv-python==4.11.0.86
+grad-cam==1.5.5
+# Mutually exclusive CLAHE-only alternative, NOT an additional requirement:
+# opencv-python-headless==4.11.0.86
+# 4.12.0.88 would require NumPy <2.3, conflicting with baseline NumPy 2.5.3.
+# Resolve transitive dependencies and test binary compatibility only after approval.

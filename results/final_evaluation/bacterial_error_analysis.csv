@@ -1,0 +1,2 @@
+total_true_bacterial,correct_bacterial,bacterial_predicted_normal,bacterial_predicted_viral,total_false_negatives,bacterial_recall,bacterial_false_negative_rate
+2760,2296,19,445,464,0.8318840579710145,0.1681159420289855

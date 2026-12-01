@@ -1,0 +1,39 @@
+{
+  "region": "centralindia",
+  "plan": "Consumption",
+  "currency": "USD",
+  "month_days": 30,
+  "vcpu": 1,
+  "memory_gib": 2,
+  "min_replicas": 1,
+  "max_replicas": 1,
+  "registry_sku": "Basic",
+  "pricing_source": "https://prices.azure.com/api/retail/prices",
+  "billing_reference": "https://learn.microsoft.com/azure/container-apps/billing",
+  "pricing_input": "azure_retail_pricing.csv",
+  "active_seconds_per_request_assumption": 2.0,
+  "measured_supported_mean_latency_ms": 1667.166,
+  "end_to_end_latency_is_billable_time": false,
+  "monthly_free_vcpu_seconds": 180000,
+  "monthly_free_gib_seconds": 360000,
+  "monthly_free_requests": 2000000,
+  "free_grant_assumption": "Full subscription allowance available; illustrative idle-first allocation.",
+  "rates": {
+    "cpu_active": 2.4e-05,
+    "cpu_idle": 3e-06,
+    "memory_active": 3e-06,
+    "memory_idle": 3e-06,
+    "requests_per_million": 0.4,
+    "registry_daily": 0.1666
+  },
+  "excluded_costs": [
+    "Other Azure applications and resources",
+    "Additional registry storage",
+    "Networking and egress",
+    "Monitoring and logging",
+    "Taxes",
+    "Student credits"
+  ],
+  "actual_invoice_verified": false,
+  "limitations": "Scenario-based retail cost estimate. Idle eligibility, active replica time and actual invoice are not measured."
+}

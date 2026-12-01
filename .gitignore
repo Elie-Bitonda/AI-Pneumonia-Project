@@ -37,3 +37,58 @@ kaggle_export/canonical_images/
 deployment_checks/*.json
 deployment_checks/*.log
 phase2_implementation/Assignment3_Phase2.log
+
+# Final deployment and evaluation protection
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+.azure/
+azure-deployment*.yaml
+azure-deployment*.yml
+azure-deployment*.json
+
+# Local environments and downloaded dependencies
+.evaluation_venv/
+.venv*/
+deployment/wheels/
+*.whl
+
+# Serialized model artifacts
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+*.safetensors
+
+# Temporary backups
+*.backup
+*.backup.*
+*_backup_*/
+deployment_backup_*/
+*.bak
+
+# Local detector workspace and test images
+/input_detector/
+
+# Raw audit exports pending publication review
+results/kaggle_training_audit.txt
+results/original_training_protocol_audit.txt
+
+# Per-image predictions pending publication review
+results/final_evaluation/*oof_predictions.csv
+
+# Allow aggregate evaluation figures
+!results/final_evaluation/confusion_matrix.png
+!results/final_evaluation/precision_recall_curves.png
+!results/final_evaluation/reliability_diagram.png
+
+
+results/security_audit_local.json

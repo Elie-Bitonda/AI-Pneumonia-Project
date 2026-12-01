@@ -1,0 +1,47 @@
+{
+  "n_images": 5824,
+  "accuracy": 0.818853021978022,
+  "macro_f1": 0.8129769375130785,
+  "balanced_accuracy": 0.8124773478776653,
+  "majority_baseline": {
+    "accuracy": 0.4739010989010989,
+    "macro_f1": 0.21435228331780057,
+    "balanced_accuracy": 0.3333333333333333
+  },
+  "macro_average_precision": 0.8453361461068924,
+  "macro_ovr_roc_auc": 0.9217493205810482,
+  "calibration": {
+    "multiclass_brier_score": 0.27408216509825295,
+    "brier_definition": "Mean sum of squared errors across three classes",
+    "expected_calibration_error": 0.06985353174989531,
+    "ece_definition": "Top-label ECE, 15 equal-width bins",
+    "log_loss": 0.519575242494613,
+    "mean_confidence": 0.8883121247897804,
+    "observed_accuracy": 0.818853021978022,
+    "calibration_model_fitted": false
+  },
+  "bacterial_error_analysis": {
+    "total_true_bacterial": 2760,
+    "correct_bacterial": 2296,
+    "bacterial_predicted_normal": 19,
+    "bacterial_predicted_viral": 445,
+    "total_false_negatives": 464,
+    "bacterial_recall": 0.8318840579710145,
+    "bacterial_false_negative_rate": 0.1681159420289855
+  },
+  "bootstrap": {
+    "seed": 42,
+    "repetitions": 2000,
+    "method": "Group resampling within each outer evaluation fold",
+    "interval": "95% percentile",
+    "limitation": "Conditional uncertainty for saved predictions; does not include model retraining uncertainty."
+  },
+  "versions": {
+    "python": "3.13.17",
+    "numpy": "2.1.3",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

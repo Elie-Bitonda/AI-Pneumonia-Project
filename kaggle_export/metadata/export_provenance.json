@@ -1,0 +1,64 @@
+{
+  "canonical_source_manifest_sha256": "d23f6446949866a314efcc85809750bf9ddfe8d8f8108c75159795a05d0b6bd3",
+  "original_dataset_root_provenance_only": "D:\\AI-Pneumonia-Project\\chest_xray",
+  "copied_evidence": {
+    "metadata/phase2_fold_assignments.csv": {
+      "original_path": "data/processed/phase2_fold_assignments.csv",
+      "sha256": "1a1ca251512097a41383db6ea4e6fdfa391f057debb476c9f567aa3b1be39448",
+      "byte_identical": true
+    },
+    "metadata/phase2_grouping_manifest.csv": {
+      "original_path": "data/processed/phase2_grouping_manifest.csv",
+      "sha256": "138cfce814d96a54e2a7e9faad785da5d8af7127e9a7902312162cdc406dd272",
+      "byte_identical": true
+    },
+    "metadata/phase2_phash_constraints.csv": {
+      "original_path": "data/processed/phase2_phash_constraints.csv",
+      "sha256": "10346a19b60ccf1c90292d8ab635bfaf7a7778c6695ba0a3c490c416517f76c7",
+      "byte_identical": true
+    },
+    "metadata/final_flat_model_lock.csv": {
+      "original_path": "experiments/architecture_comparison_v1/final_flat_model_lock.csv",
+      "sha256": "83f94f2a86b9a837babd686598199880c8bf030c8f179149ba6eaab5a7670178",
+      "byte_identical": true
+    },
+    "configs/deployment_metadata.json": {
+      "original_path": "experiments/architecture_comparison_v1/deployment_metadata.json",
+      "sha256": "da037f7c3f426e1acca643d2c329cf0db64ef66170bf1b587d9fc78387a3fea0",
+      "byte_identical": true
+    }
+  },
+  "source_definitions_copied_verbatim": {
+    "src/transformers.py": {
+      "source_sha256": "414a883354dc9848e67c8af62e851d7f9d038c258478cfcb1e2dc98e5d0c332b",
+      "copied_definitions": [
+        "is_filesystem_metadata"
+      ]
+    },
+    "src/phase2_pipeline.py": {
+      "source_sha256": "b880e1e42b20b8aab1ad45d0de75bec5032359a1604261d95e77e798d0907352",
+      "copied_definitions": [
+        "resize_geometry",
+        "pretrained_representation"
+      ]
+    },
+    "src/experiment_preprocessing.py": {
+      "source_sha256": "947a762347985a167da07e0211ad05ba671d24ca7a48d85db302c538271a074a",
+      "copied_definitions": [
+        "Geometry",
+        "ImageResult",
+        "read_grayscale",
+        "contrast_image",
+        "geometry_image"
+      ]
+    },
+    "src/experiment_evaluation.py": {
+      "source_sha256": "32cd75e2be70454f45d671e908ef36bdad81ce68d95bf0c71c152f50707d7da6",
+      "copied_definitions": [
+        "classification_metrics"
+      ]
+    }
+  },
+  "portable_adapters": "validation.py, models.py and verify_package.py add relative-path mapping without autonomous inference/training",
+  "inventory_scope": "package_inventory.csv covers every package file except itself"
+}

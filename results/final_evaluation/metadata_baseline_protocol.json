@@ -1,0 +1,15 @@
+{
+  "features": [
+    "width",
+    "file_size_bytes",
+    "mean_intensity",
+    "std_intensity"
+  ],
+  "seed": 42,
+  "training_role": "train",
+  "evaluation_role": "evaluation",
+  "hyperparameter_tuning": false,
+  "manifest_sha256": "d23f6446949866a314efcc85809750bf9ddfe8d8f8108c75159795a05d0b6bd3",
+  "fold_assignments_sha256": "1a1ca251512097a41383db6ea4e6fdfa391f057debb476c9f567aa3b1be39448",
+  "limitation": "Retrospective shortcut diagnostic. Metadata predictability does not establish causal shortcut reliance by the CNN. Random forest impurity-based importance is descriptive, not causal."
+}

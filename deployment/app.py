@@ -9,9 +9,14 @@ import warnings
 import numpy as np
 import torch
 from torchvision import models
+from domain_detector import DomainDetector
+import logging
 
 
 APP_TITLE = "Pediatric Pneumonia Research API"
+
+LOGGER = logging.getLogger(__name__)
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MODEL_PATH = os.getenv("MODEL_PATH", "/app/model/fold4_best.pt")
 
 EXPECTED_SHA256 = "404deb43f00463371c6898360e7b89231846c9c5684b4284891db2d87cb480e4"
@@ -29,7 +34,7 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 app = FastAPI(
     title=APP_TITLE,
-    version="0.2.0",
+    version="0.3.0",
     description=(
         "Research-only API for multiclass pediatric chest X-ray classification. "
         "Not clinically validated."
@@ -79,6 +84,8 @@ def load_model():
 
 
 MODEL, MODEL_ERROR = load_model()
+
+DOMAIN_DETECTOR = DomainDetector()
 
 
 def resize_geometry(width: int, height: int, size: int = 224):
@@ -158,7 +165,22 @@ def root():
 @app.get("/health")
 def health():
     return {
-        "status": "ok" if MODEL is not None else "model_not_ready",
+        "status": (
+            "ok"
+            if MODEL is not None and DOMAIN_DETECTOR.ready
+            else "model_not_ready"
+        ),
+        "service_ready": (
+            MODEL is not None and DOMAIN_DETECTOR.ready
+        ),
+        "detector_ready": DOMAIN_DETECTOR.ready,
+        "detector_version": "v1",
+        "detector_acceptance_threshold": DOMAIN_DETECTOR.threshold,
+        "detector_architecture": "MobileNetV3-Small + One-Class SVM",
+        "detector_error": (
+            None if DOMAIN_DETECTOR.ready
+            else "Input detector unavailable"
+        ),
         "model_ready": MODEL is not None,
         "model_error": MODEL_ERROR,
         "device": str(DEVICE),
@@ -180,7 +202,73 @@ async def predict(file: UploadFile = File(...)):
             detail=MODEL_ERROR or "Model is not ready.",
         )
 
-    payload = await file.read()
+    if not DOMAIN_DETECTOR.ready:
+        raise HTTPException(
+            status_code=503,
+            detail="Input domain detector is not ready.",
+        )
+
+    try:
+        payload = await file.read(MAX_UPLOAD_BYTES + 1)
+    finally:
+        await file.close()
+
+    if not payload:
+        raise HTTPException(
+            status_code=400,
+            detail="Empty image upload.",
+        )
+
+    if len(payload) > MAX_UPLOAD_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail="Image exceeds the 10 MiB upload limit.",
+        )
+
+    # Validate the uploaded image before domain detection.
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter(
+                "error", Image.DecompressionBombWarning
+            )
+
+            with Image.open(io.BytesIO(payload)) as source:
+                source.verify()
+
+            with Image.open(io.BytesIO(payload)) as source:
+                source.load()
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=400,
+            detail="Unreadable or invalid image.",
+        ) from exc
+
+    # Mandatory input domain gate.
+    try:
+        domain_result = DOMAIN_DETECTOR.predict(payload)
+
+    except Exception as exc:
+        LOGGER.exception("Input domain detection failed.")
+
+        raise HTTPException(
+            status_code=503,
+            detail="Input domain detection failed.",
+        ) from exc
+
+    if not domain_result["accepted"]:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error": "unsupported_image",
+                "message": (
+                    "The image does not match the supported "
+                    "chest X-ray input domain."
+                ),
+                "input_validation": domain_result,
+                "research_use_only": True,
+            },
+        )
 
     try:
         image = read_grayscale_bytes(payload)
@@ -203,6 +291,7 @@ async def predict(file: UploadFile = File(...)):
     result = {
         "prediction": prediction,
         "confidence": confidence,
+        "input_validation": domain_result,
         "probabilities": {
             CLASS_NAMES[i]: float(probabilities[i])
             for i in range(len(CLASS_NAMES))
@@ -223,3 +312,22 @@ async def predict(file: UploadFile = File(...)):
     }
 
     return JSONResponse(content=result)
+
+
+@app.get("/ready")
+def readiness():
+    classifier_ready = MODEL is not None
+    detector_ready = DOMAIN_DETECTOR.ready
+
+    service_ready = classifier_ready and detector_ready
+
+    return JSONResponse(
+        status_code=200 if service_ready else 503,
+        content={
+            "status": "ready" if service_ready else "not_ready",
+            "service_ready": service_ready,
+            "model_ready": classifier_ready,
+            "detector_ready": detector_ready,
+            "research_use_only": True
+        }
+    )

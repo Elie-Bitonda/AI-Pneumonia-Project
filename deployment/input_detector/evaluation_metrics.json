@@ -1,0 +1,33 @@
+{
+    "training_images": 4192,
+    "training_time_seconds": 0.25328874588012695,
+    "validation_images": 466,
+    "validation_accepted": 461,
+    "validation_rejected": 5,
+    "heldout_images": 1166,
+    "heldout_accepted": 1161,
+    "heldout_rejected": 5,
+    "heldout_acceptance_rate": 0.9957118353344768,
+    "heldout_false_rejection_rate": 0.004288164665523156,
+    "synthetic_images_tested": 9,
+    "synthetic_images_rejected": 9,
+    "real_non_chest_images_tested": 3,
+    "real_non_chest_images_rejected": 3,
+    "cpu_benchmark": {
+        "threads": 2,
+        "images": 50,
+        "mean_ms": 24.267737499922077,
+        "median_ms": 22.355783999955747,
+        "p95_ms": 34.85630654977285,
+        "min_ms": 16.320735000590503,
+        "max_ms": 39.739986000313365
+    },
+    "limitations": [
+        "Small unsupported-image test sample",
+        "Some challenge images overlap training data",
+        "Held-out images originate from the same dataset",
+        "Patient age cannot be reliably verified",
+        "External validation remains necessary",
+        "Research use only"
+    ]
+}

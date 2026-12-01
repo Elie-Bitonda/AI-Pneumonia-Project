@@ -1,0 +1,10 @@
+{
+  "multiclass_brier_score": 0.27408216509825295,
+  "brier_definition": "Mean sum of squared errors across three classes",
+  "expected_calibration_error": 0.06985353174989531,
+  "ece_definition": "Top-label ECE, 15 equal-width bins",
+  "log_loss": 0.519575242494613,
+  "mean_confidence": 0.8883121247897804,
+  "observed_accuracy": 0.818853021978022,
+  "calibration_model_fitted": false
+}
